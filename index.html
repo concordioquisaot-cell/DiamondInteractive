@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<!-- saved from url=(0093)file:///C:/Users/Dell/Downloads/AJC/magic/Diamond%20Life%20-%20Interactive%20Infographic.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Life - Interactive Infographic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: #f5f7fa;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        #sidebar {
+            width: 20%;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 100;
+        }
+
+        #sidebar h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ffd700;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 10px;
+        }
+
+        #toggle-outline {
+            background: #ffd700;
+            color: #16213e;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        #toggle-outline:hover {
+            background: #ffed4e;
+        }
+
+        #outline {
+            display: block;
+        }
+
+        .chapter-item {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 10px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-left: 4px solid transparent;
+        }
+
+        .chapter-item:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-left: 4px solid #ffd700;
+        }
+
+        .chapter-item.active {
+            background: rgba(255, 215, 0, 0.3);
+            border-left: 4px solid #ffd700;
+        }
+
+        .chapter-title {
+            padding: 15px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chapter-title .arrow {
+            font-size: 0.9rem;
+            transition: transform 0.3s;
+        }
+
+        .chapter-item.active .arrow {
+            transform: rotate(90deg);
+        }
+
+        .subchapters {
+            padding: 0 15px 15px 15px;
+            background: rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+
+        .chapter-item.active .subchapters {
+            display: block;
+        }
+
+        .subchapter {
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #ddd;
+        }
+
+        .subchapter:last-child {
+            border-bottom: none;
+        }
+
+        /* Main Content */
+        #main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .chapter-header {
+            background: linear-gradient(90deg, #0f3460, #1a1a2e);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .chapter-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .chapter-header .chapter-number {
+            font-size: 1rem;
+            color: #aaa;
+            font-style: italic;
+        }
+
+        .summary {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .summary h3 {
+            color: #0f3460;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .subchapter-details {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .subchapter-details h4 {
+            color: #16213e;
+            margin-bottom: 15px;
+        }
+
+        .subchapter-list {
+            list-style: none;
+        }
+
+        .subchapter-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .subchapter-list li:last-child {
+            border-bottom: none;
+        }
+
+        .music-box {
+            background: #fff8e1;
+            border: 2px dashed #ffd700;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .music-box h4 {
+            color: #b8860b;
+            margin-bottom: 15px;
+        }
+
+        .upload-btn {
+            background: #ffd700;
+            color: #16213e;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .upload-btn:hover {
+            background: #ffed4e;
+        }
+
+        #video-preview {
+            margin-top: 20px;
+            max-width: 100%;
+        }
+
+        .video-wrapper {
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            display: block;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .copyright a {
+            color: #0f3460;
+            text-decoration: none;
+        }
+
+        /* Google Drive Upload Styles */
+        .drive-upload-section {
+            background: #f8f9fa;
+            border: 2px solid #4285f4;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .drive-upload-section h5 {
+            color: #4285f4;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .drive-upload-section h5 i {
+            font-size: 1.5em;
+        }
+
+        .drive-link-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            transition: border 0.3s;
+        }
+
+        .drive-link-input:focus {
+            outline: none;
+            border-color: #4285f4;
+            box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+        }
+
+        .drive-link-input::placeholder {
+            color: #999;
+        }
+
+        .drive-help-text {
+            font-size: 0.85rem;
+            color: #666;
+            margin: 10px 0;
+            line-height: 1.4;
+        }
+
+        .drive-help-text code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #d63384;
+        }
+
+        .google-btn {
+            background: #4285f4;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: background 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .google-btn:hover {
+            background: #3367d6;
+        }
+
+        .google-btn.secondary {
+            background: #34a853;
+        }
+
+        .google-btn.secondary:hover {
+            background: #2e8b57;
+        }
+
+        .google-btn.danger {
+            background: #ea4335;
+        }
+
+        .google-btn.danger:hover {
+            background: #d33426;
+        }
+
+        .upload-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #ddd;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            #sidebar {
+                width: 30%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            #sidebar {
+                width: 100%;
+                height: auto;
+            }
+            #main-content {
+                padding: 20px;
+            }
+            .upload-options {
+                flex-direction: column;
+            }
+            .google-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+    <!-- Google Fonts for Material Icons -->
+    <link href="./index_files/icon" rel="stylesheet">
+<style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style><style>
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            </style></head>
+<body>
+    <!-- Sidebar with Outline -->
+    <div id="sidebar">
+        <h2>Diamond Life Outline</h2>
+        <button id="toggle-outline">Hide Outline</button>
+        <div id="outline">
+            <div class="chapter-item active" data-chapter="prologue">
+                <div class="chapter-title">
+                    Prologue
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">Introduction to the Diamond Life</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="introduction">
+                <div class="chapter-title">
+                    Introduction
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">The Diamond Metaphor</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="chapter1">
+                <div class="chapter-title">
+                    Chapter 1: The Journey Begins
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">The First Step</div>
+                    <div class="subchapter">Embracing the Unknown</div>
+                    <div class="subchapter">The Power of Choice</div>
+                    <div class="subchapter">Finding Your North Star</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="chapter2">
+                <div class="chapter-title">
+                    Chapter 2: Unraveling the Self
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">Self-Reflection</div>
+                    <div class="subchapter">The Inner Dialogue</div>
+                    <div class="subchapter">Embracing Imperfections</div>
+                    <div class="subchapter">The Power of Self-Love</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="chapter3">
+                <div class="chapter-title">
+                    Chapter 3: Exploring Relationships
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">The Bonds We Build</div>
+                    <div class="subchapter">Understanding Others</div>
+                    <div class="subchapter">The Art of Communication</div>
+                    <div class="subchapter">Respecting Boundaries</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="chapter4">
+                <div class="chapter-title">
+                    Chapter 4: Embracing Change
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">The Inevitability of Change</div>
+                    <div class="subchapter">Adapting to New Circumstances</div>
+                    <div class="subchapter">Finding Stability in Flux</div>
+                    <div class="subchapter">The Beauty of Transformation</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="chapter5">
+                <div class="chapter-title">
+                    Chapter 5: The Power of Resilience
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">Understanding Resilience</div>
+                    <div class="subchapter">Building Mental Strength</div>
+                    <div class="subchapter">Resilience in Action</div>
+                    <div class="subchapter">The Resilient Mindset</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="chapter6">
+                <div class="chapter-title">
+                    Chapter 6: The Art of Mindfulness
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">Embracing the Present</div>
+                    <div class="subchapter">The Power of Awareness</div>
+                    <div class="subchapter">Mindful Living</div>
+                    <div class="subchapter">The Calm Within</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="chapter7">
+                <div class="chapter-title">
+                    Chapter 7: Nurturing Passion
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">Discovering Your Passion</div>
+                    <div class="subchapter">Living with Purpose</div>
+                    <div class="subchapter">The Joy of Pursuit</div>
+                    <div class="subchapter">Passion and Perseverance</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="chapter8">
+                <div class="chapter-title">
+                    Chapter 8: Cultivating Gratitude
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">The Power of Thanks</div>
+                    <div class="subchapter">Living with Gratitude</div>
+                    <div class="subchapter">The Joy of Giving</div>
+                    <div class="subchapter">Gratitude in Action</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="chapter9">
+                <div class="chapter-title">
+                    Chapter 9: Harnessing Creativity
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">The Creative Spark</div>
+                    <div class="subchapter">Creativity and Innovation</div>
+                    <div class="subchapter">Unleashing Your Potential</div>
+                    <div class="subchapter">The Power of Originality</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="chapter10">
+                <div class="chapter-title">
+                    Chapter 10: Living with Integrity
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">The Value of Honesty</div>
+                    <div class="subchapter">Leading with Integrity</div>
+                    <div class="subchapter">Staying True to Yourself</div>
+                    <div class="subchapter">The Strength of Character</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="chapter11">
+                <div class="chapter-title">
+                    Chapter 11: Embracing Failure
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">The Lessons of Failure</div>
+                    <div class="subchapter">Overcoming Setbacks</div>
+                    <div class="subchapter">The Power of Perseverance</div>
+                    <div class="subchapter">Rising Above</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="chapter12">
+                <div class="chapter-title">
+                    Chapter 12: Finding Inner Peace
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">The Quest for Serenity</div>
+                    <div class="subchapter">Cultivating Calm</div>
+                    <div class="subchapter">The Power of Silence</div>
+                    <div class="subchapter">Embracing Solitude</div>
+                </div>
+            </div>
+            <div class="chapter-item active" data-chapter="chapter13">
+                <div class="chapter-title">
+                    Chapter 13: Cultivating Compassion
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">The Power of Empathy</div>
+                    <div class="subchapter">Living with Kindness</div>
+                    <div class="subchapter">Compassion in Action</div>
+                    <div class="subchapter">The Joy of Serving</div>
+                </div>
+            </div>
+            <div class="chapter-item" data-chapter="chapter14">
+                <div class="chapter-title">
+                    Chapter 14: The Diamond Life
+                    <span class="arrow">▶</span>
+                </div>
+                <div class="subchapters">
+                    <div class="subchapter">Shining Brightly</div>
+                    <div class="subchapter">Living Your Truth</div>
+                    <div class="subchapter">Embracing Your Journey</div>
+                    <div class="subchapter">The Sparkle Within</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div id="main-content">
+        <div class="chapter-header">
+            <h1 id="current-chapter-title">Prologue</h1>
+            <p class="chapter-number" id="current-chapter-number"></p>
+        </div>
+
+        <div class="summary">
+            <h3>Chapter Summary</h3>
+            <p id="chapter-summary">The Prologue introduces the central metaphor of life as a diamond—formed under pressure, multifaceted, and brilliant. The author invites readers into a personal journey of reflection, resilience, and transformation. Each chapter corresponds to a musical piece by ConconMuzik, blending philosophy with melody.</p>
+        </div>
+
+        <div class="subchapter-details">
+            <h4>Subchapters in This Chapter</h4>
+            <ul class="subchapter-list" id="subchapter-list"><li>Introduction to the Diamond Life</li></ul>
+        </div>
+
+        <div class="music-box">
+            <h4>Chapter Music Video - <span id="current-chapter-music">Prologue</span></h4>
+            <p>Each chapter is accompanied by a unique musical composition by <strong>ConconMuzik</strong>. Upload a music video specific to this chapter.</p>
+            
+            <div class="drive-upload-section">
+                <h5>
+                    <i class="material-icons">cloud_upload</i>
+                    Upload from Google Drive
+                </h5>
+                
+                <input type="text" id="drive-link" class="drive-link-input" placeholder="Paste Google Drive shareable link here...">
+                
+                <div class="drive-help-text">
+                    <strong>How to get a shareable link:</strong>
+                    <ol>
+                        <li>Open Google Drive and find your video</li>
+                        <li>Right-click the file and select "Get link"</li>
+                        <li>Change sharing settings to "Anyone with the link can view"</li>
+                        <li>Copy the link and paste it above</li>
+                    </ol>
+                    <p><strong>Example link format:</strong> <code>https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view</code></p>
+                </div>
+                
+                <button class="google-btn" id="load-drive-video">
+                    <i class="material-icons">play_circle_filled</i>
+                    Load Drive Video
+                </button>
+                <button class="google-btn secondary" id="test-drive-link">
+                    <i class="material-icons">link</i>
+                    Test with Sample Video
+                </button>
+                
+                <div class="divider">
+                    <span>OR</span>
+                </div>
+                
+                <div class="upload-options">
+                    <input type="file" id="local-upload" accept="video/*" style="display: none;">
+                    <button class="google-btn secondary" id="local-upload-btn">
+                        <i class="material-icons">upload</i>
+                        Upload from Computer
+                    </button>
+                    
+                    <button class="google-btn" id="clear-chapter-video" style="background: #9e9e9e;">
+                        <i class="material-icons">clear</i>
+                        Clear Video
+                    </button>
+                </div>
+            </div>
+            
+            <div id="video-preview">
+                            <h5>Google Drive Video for this Chapter:</h5>
+                            <div class="video-wrapper">
+                                <iframe src="./index_files/preview.html" width="100%" height="400" frameborder="0" allowfullscreen="" allow="autoplay; encrypted-media">
+                                </iframe>
+                            </div>
+                            <p><em>Now playing: 1WDcUVjtsJjubeTE6iu2nF3WYm3BGnTQE (From Google Drive)</em></p>
+                            <p><small><a href="https://drive.google.com/file/d/1WDcUVjtsJjubeTE6iu2nF3WYm3BGnTQE/view?usp=drive_link" target="_blank">Open in Google Drive</a></small></p>
+                        
+                    <button class="google-btn danger" id="remove-video" style="margin-top: 15px;">
+                        <i class="material-icons">delete</i>
+                        Remove Video
+                    </button>
+                </div>
+            
+            <div id="storage-controls" style="margin-top: 20px;">
+                <button class="google-btn secondary" id="export-data">
+                    <i class="material-icons">download</i>
+                    Export Video Links
+                </button>
+                <button class="google-btn danger" id="clear-all-videos">
+                    <i class="material-icons">delete_forever</i>
+                    Clear All Videos
+                </button>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>© 2024 by <strong>Concordio Quisaot</strong>. All rights reserved.</p>
+            <p>Published by <strong>ConconBooks</strong> | Music by <strong>ConconMuzik</strong></p>
+            <p>No part of this book may be reproduced or utilized in any form without permission from the publisher.</p>
+            <p>Copyright Registration Certificate No. 2024-05182-A</p>
+        </div>
+    </div>
+
+    <script>
+        // Chapter data: summaries and subchapters
+        const chapterData = {
+            prologue: {
+                title: "Prologue",
+                number: "",
+                summary: "The Prologue introduces the central metaphor of life as a diamond—formed under pressure, multifaceted, and brilliant. The author invites readers into a personal journey of reflection, resilience, and transformation. Each chapter corresponds to a musical piece by ConconMuzik, blending philosophy with melody.",
+                subchapters: [
+                    "Introduction to the Diamond Life"
+                ]
+            },
+            introduction: {
+                title: "Introduction",
+                number: "",
+                summary: "The Introduction expands on the diamond metaphor, framing life as a gem shaped by experiences. It presents the book as a window into the author's soul—a collection of insights on love, adversity, growth, and the human spirit. The goal is to inspire readers to discover and polish their own inner diamond.",
+                subchapters: [
+                    "The Diamond Metaphor"
+                ]
+            },
+            chapter1: {
+                title: "Chapter 1: The Journey Begins",
+                number: "Chapter 1",
+                summary: "This chapter explores the foundational steps of a meaningful life: accepting existence, stepping into the unknown, exercising the power of choice, and finding your guiding purpose (North Star). It emphasizes courage, introspection, and the willingness to embrace life's paradoxes.",
+                subchapters: [
+                    "The First Step: Acceptance of existence and self-recognition.",
+                    "Embracing the Unknown: Seeing uncertainty as a teacher and opportunity.",
+                    "The Power of Choice: How decisions shape our destiny.",
+                    "Finding Your North Star: Identifying your core purpose and direction."
+                ]
+            },
+            chapter2: {
+                title: "Chapter 2: Unraveling the Self",
+                number: "Chapter 2",
+                summary: "Focuses on self-discovery through reflection, inner dialogue, and self-acceptance. It highlights the importance of understanding one's thoughts and emotions, embracing imperfections, and cultivating self-love as the cornerstone of personal growth.",
+                subchapters: [
+                    "Self-Reflection: Looking inward to understand one's place in the world.",
+                    "The Inner Dialogue: Conversing with your conscious and subconscious mind.",
+                    "Embracing Imperfections: Finding beauty and strength in flaws.",
+                    "The Power of Self-Love: Learning to value and care for oneself."
+                ]
+            },
+            chapter3: {
+                title: "Chapter 3: Exploring Relationships",
+                number: "Chapter 3",
+                summary: "Examines the bonds we form with family, friends, and partners. Discusses how relationships shape our identity, teach us about empathy and trust, and require effective communication and respect for boundaries.",
+                subchapters: [
+                    "The Bonds We Build: How relationships anchor and propel us.",
+                    "Understanding Others: Empathetic comprehension of different perspectives.",
+                    "The Art of Communication: Expressing and listening with clarity and empathy.",
+                    "Respecting Boundaries: Honoring personal and emotional limits."
+                ]
+            },
+            chapter4: {
+                title: "Chapter 4: Embracing Change",
+                number: "Chapter 4",
+                summary: "Change is presented as the only constant in life. This chapter encourages adapting to new circumstances, finding stability amid flux, and seeing transformation as a beautiful, necessary process for growth.",
+                subchapters: [
+                    "The Inevitability of Change: Understanding life's perpetual flux.",
+                    "Adapting to New Circumstances: Thriving in unpredictability.",
+                    "Finding Stability in Flux: Cultivating inner resilience.",
+                    "The Beauty of Transformation: Celebrating personal metamorphosis."
+                ]
+            },
+            chapter5: {
+                title: "Chapter 5: The Power of Resilience",
+                number: "Chapter 5",
+                summary: "Defines resilience as the ability to bend without breaking. It covers building mental strength, applying resilience in difficult times, and adopting a resilient mindset that turns obstacles into opportunities.",
+                subchapters: [
+                    "Understanding Resilience: The bamboo metaphor—flexible yet strong.",
+                    "Building Mental Strength: Cultivating endurance and positivity.",
+                    "Resilience in Action: Personal stories of overcoming adversity.",
+                    "The Resilient Mindset: Adopting optimism and perseverance."
+                ]
+            },
+            chapter6: {
+                title: "Chapter 6: The Art of Mindfulness",
+                number: "Chapter 6",
+                summary: "Explores mindfulness as the practice of being fully present. It discusses awareness, mindful living, and finding inner calm amidst life's chaos.",
+                subchapters: [
+                    "Embracing the Present: Living in the now.",
+                    "The Power of Awareness: Conscious perception and choice.",
+                    "Mindful Living: A daily practice of presence and acceptance.",
+                    "The Calm Within: Accessing inner tranquility."
+                ]
+            },
+            chapter7: {
+                title: "Chapter 7: Nurturing Passion",
+                number: "Chapter 7",
+                summary: "Passion is described as the driving force of a fulfilling life. This chapter guides readers in discovering their passions, living with purpose, enjoying the pursuit, and balancing passion with perseverance.",
+                subchapters: [
+                    "Discovering Your Passion: Exploring what ignites your soul.",
+                    "Living with Purpose: Aligning actions with core values.",
+                    "The Joy of Pursuit: Finding fulfillment in the journey.",
+                    "Passion and Perseverance: Sustaining drive through challenges."
+                ]
+            },
+            chapter8: {
+                title: "Chapter 8: Cultivating Gratitude",
+                number: "Chapter 8",
+                summary: "Gratitude is presented as a transformative practice that shifts perspective from scarcity to abundance. It covers thanking, living gratefully, giving, and expressing gratitude through action.",
+                subchapters: [
+                    "The Power of Thanks: Acknowledging goodness in life.",
+                    "Living with Gratitude: A daily mindset of appreciation.",
+                    "The Joy of Giving: Selfless acts that enrich both giver and receiver.",
+                    "Gratitude in Action: Demonstrating thankfulness through deeds."
+                ]
+            },
+            chapter9: {
+                title: "Chapter 9: Harnessing Creativity",
+                number: "Chapter 9",
+                summary: "Creativity is framed as an innate human spark that drives innovation and self-expression. The chapter encourages unleashing potential, valuing originality, and using creativity as a tool for growth.",
+                subchapters: [
+                    "The Creative Spark: Igniting imagination and innovation.",
+                    "Creativity and Innovation: Turning ideas into reality.",
+                    "Unleashing Your Potential: Stepping out of comfort zones.",
+                    "The Power of Originality: Celebrating unique expression."
+                ]
+            },
+            chapter10: {
+                title: "Chapter 10: Living with Integrity",
+                number: "Chapter 10",
+                summary: "Integrity is the alignment of actions with values. This chapter discusses honesty, leading with integrity, staying true to oneself, and building strong character.",
+                subchapters: [
+                    "The Value of Honesty: Truth as the foundation of trust.",
+                    "Leading with Integrity: Moral consistency in action.",
+                    "Staying True to Yourself: Authenticity despite external pressures.",
+                    "The Strength of Character: Moral fiber developed through adversity."
+                ]
+            },
+            chapter11: {
+                title: "Chapter 11: Embracing Failure",
+                number: "Chapter 11",
+                summary: "Failure is reframed as a powerful teacher. The chapter covers learning from setbacks, overcoming them, persevering, and rising above challenges with resilience.",
+                subchapters: [
+                    "The Lessons of Failure: Growth through mistakes.",
+                    "Overcoming Setbacks: Turning obstacles into stepping stones.",
+                    "The Power of Perseverance: Unyielding tenacity.",
+                    "Rising Above: Transcending circumstances."
+                ]
+            },
+            chapter12: {
+                title: "Chapter 12: Finding Inner Peace",
+                number: "Chapter 12",
+                summary: "Inner peace is portrayed as a sanctuary within. The chapter explores serenity, cultivating calm, the power of silence, and the rejuvenating practice of solitude.",
+                subchapters: [
+                    "The Quest for Serenity: Seeking tranquility amidst chaos.",
+                    "Cultivating Calm: Mindfulness and balance.",
+                    "The Power of Silence: Listening to the inner voice.",
+                    "Embracing Solitude: Reflective alone time."
+                ]
+            },
+            chapter13: {
+                title: "Chapter 13: Cultivating Compassion",
+                number: "Chapter 13",
+                summary: "Compassion is presented as the golden thread connecting humanity. It covers empathy, kindness, compassionate action, and the joy of serving others.",
+                subchapters: [
+                    "The Power of Empathy: Feeling with others.",
+                    "Living with Kindness: Acts of goodwill.",
+                    "Compassion in Action: Helping and healing.",
+                    "The Joy of Serving: Fulfillment through selflessness."
+                ]
+            },
+            chapter14: {
+                title: "Chapter 14: The Diamond Life",
+                number: "Chapter 14",
+                summary: "The final chapter synthesizes the book's philosophy: living authentically, shining brightly, embracing one's journey, and recognizing the inner sparkle that defines a diamond life.",
+                subchapters: [
+                    "Shining Brightly: Radiating authenticity and strength.",
+                    "Living Your Truth: Honoring your unique path.",
+                    "Embracing Your Journey: Celebrating life's narrative.",
+                    "The Sparkle Within: Recognizing inner brilliance."
+                ]
+            }
+        };
+
+        // DOM Elements
+        const toggleButton = document.getElementById('toggle-outline');
+        const outline = document.getElementById('outline');
+        const chapterItems = document.querySelectorAll('.chapter-item');
+        const currentChapterTitle = document.getElementById('current-chapter-title');
+        const currentChapterNumber = document.getElementById('current-chapter-number');
+        const currentChapterMusic = document.getElementById('current-chapter-music');
+        const chapterSummary = document.getElementById('chapter-summary');
+        const subchapterList = document.getElementById('subchapter-list');
+        const driveLinkInput = document.getElementById('drive-link');
+        const loadDriveBtn = document.getElementById('load-drive-video');
+        const testDriveBtn = document.getElementById('test-drive-link');
+        const localUploadBtn = document.getElementById('local-upload-btn');
+        const localUploadInput = document.getElementById('local-upload');
+        const clearChapterBtn = document.getElementById('clear-chapter-video');
+        const videoPreview = document.getElementById('video-preview');
+        const exportBtn = document.getElementById('export-data');
+        const clearAllBtn = document.getElementById('clear-all-videos');
+
+        // Storage key
+        const STORAGE_KEY = 'diamondLifeChapterVideos';
+
+        // Current chapter
+        let currentChapter = 'prologue';
+
+        // Sample Google Drive video for testing
+        const SAMPLE_DRIVE_LINK = 'https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view';
+
+        // Load videos from localStorage
+        function loadVideosFromStorage() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            return stored ? JSON.parse(stored) : {};
+        }
+
+        // Save videos to localStorage
+        function saveVideosToStorage(videos) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(videos));
+        }
+
+        // Store uploaded videos (now storing Google Drive links)
+        let chapterVideos = loadVideosFromStorage();
+
+        // Toggle outline visibility
+        toggleButton.addEventListener('click', () => {
+            if (outline.style.display === 'none') {
+                outline.style.display = 'block';
+                toggleButton.textContent = 'Hide Outline';
+            } else {
+                outline.style.display = 'none';
+                toggleButton.textContent = 'Show Outline';
+            }
+        });
+
+        // Handle chapter clicks
+        chapterItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active class from all
+                chapterItems.forEach(ch => ch.classList.remove('active'));
+                // Add active to clicked
+                item.classList.add('active');
+
+                const chapterKey = item.getAttribute('data-chapter');
+                loadChapter(chapterKey);
+            });
+        });
+
+        // Load chapter data and update music section
+        function loadChapter(key) {
+            currentChapter = key;
+            const data = chapterData[key];
+            currentChapterTitle.textContent = data.title;
+            currentChapterNumber.textContent = data.number;
+            currentChapterMusic.textContent = data.title;
+            chapterSummary.textContent = data.summary;
+
+            // Update subchapters list
+            subchapterList.innerHTML = '';
+            data.subchapters.forEach(sub => {
+                const li = document.createElement('li');
+                li.textContent = sub;
+                subchapterList.appendChild(li);
+            });
+
+            // Update video preview for this chapter
+            updateVideoPreview();
+
+            // Clear drive link input
+            driveLinkInput.value = '';
+
+            // Scroll to top of main content
+            document.getElementById('main-content').scrollTop = 0;
+        }
+
+        // Convert Google Drive link to embeddable format
+        function convertDriveLink(link) {
+            try {
+                // Extract file ID from various Google Drive URL formats
+                let fileId = '';
+                
+                // Standard format: https://drive.google.com/file/d/FILE_ID/view
+                const fileMatch = link.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+                if (fileMatch) {
+                    fileId = fileMatch[1];
+                } else {
+                    // Alternative format: https://drive.google.com/open?id=FILE_ID
+                    const openMatch = link.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+                    if (openMatch) {
+                        fileId = openMatch[1];
+                    } else {
+                        // Direct ID format
+                        const idMatch = link.match(/([a-zA-Z0-9_-]{25,})/);
+                        if (idMatch) {
+                            fileId = idMatch[1];
+                        }
+                    }
+                }
+                
+                if (fileId) {
+                    // Return embeddable video URL
+                    return `https://drive.google.com/file/d/${fileId}/preview`;
+                }
+                
+                return null;
+            } catch (error) {
+                console.error('Error converting Drive link:', error);
+                return null;
+            }
+        }
+
+        // Update video preview based on current chapter
+        function updateVideoPreview() {
+            if (chapterVideos[currentChapter]) {
+                const videoData = chapterVideos[currentChapter];
+                let videoElement = '';
+                
+                if (videoData.type === 'drive') {
+                    // Google Drive video
+                    const embedUrl = convertDriveLink(videoData.url);
+                    if (embedUrl) {
+                        videoElement = `
+                            <h5>Google Drive Video for this Chapter:</h5>
+                            <div class="video-wrapper">
+                                <iframe 
+                                    src="${embedUrl}" 
+                                    width="100%" 
+                                    height="400" 
+                                    frameborder="0" 
+                                    allowfullscreen
+                                    allow="autoplay; encrypted-media">
+                                </iframe>
+                            </div>
+                            <p><em>Now playing: ${videoData.name} (From Google Drive)</em></p>
+                            <p><small><a href="${videoData.url}" target="_blank">Open in Google Drive</a></small></p>
+                        `;
+                    } else {
+                        videoElement = `
+                            <h5>Google Drive Video for this Chapter:</h5>
+                            <div class="video-wrapper" style="padding: 20px; text-align: center;">
+                                <p>⚠️ Could not load Google Drive video</p>
+                                <p>Link: ${videoData.url}</p>
+                                <p><a href="${videoData.url}" target="_blank">Open link manually</a></p>
+                            </div>
+                        `;
+                    }
+                } else {
+                    // Local video
+                    videoElement = `
+                        <h5>Uploaded Video for this Chapter:</h5>
+                        <div class="video-wrapper">
+                            <video controls>
+                                <source src="${videoData.url}" type="${videoData.mimeType || 'video/mp4'}">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <p><em>Now playing: ${videoData.name} (Local upload)</em></p>
+                    `;
+                }
+                
+                videoPreview.innerHTML = videoElement + `
+                    <button class="google-btn danger" id="remove-video" style="margin-top: 15px;">
+                        <i class="material-icons">delete</i>
+                        Remove Video
+                    </button>
+                `;
+                
+                // Add remove video functionality
+                document.getElementById('remove-video').addEventListener('click', () => {
+                    delete chapterVideos[currentChapter];
+                    saveVideosToStorage(chapterVideos);
+                    updateVideoPreview();
+                    showNotification('Video removed successfully!', 'success');
+                });
+            } else {
+                videoPreview.innerHTML = `
+                    <div style="text-align: center; padding: 30px; color: #666;">
+                        <i class="material-icons" style="font-size: 48px; color: #ccc;">music_video</i>
+                        <h5>No video uploaded for this chapter yet</h5>
+                        <p>Upload a video from Google Drive or your computer</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Load video from Google Drive
+        loadDriveBtn.addEventListener('click', () => {
+            const driveLink = driveLinkInput.value.trim();
+            
+            if (!driveLink) {
+                showNotification('Please enter a Google Drive link', 'error');
+                return;
+            }
+            
+            // Validate it's a Google Drive link
+            if (!driveLink.includes('drive.google.com')) {
+                showNotification('Please enter a valid Google Drive link', 'error');
+                return;
+            }
+            
+            // Extract file name from URL or use generic name
+            let fileName = 'Google Drive Video';
+            try {
+                const url = new URL(driveLink);
+                const pathParts = url.pathname.split('/');
+                if (pathParts.length > 2) {
+                    // Try to get a descriptive name
+                    fileName = decodeURIComponent(pathParts[pathParts.length - 2]) || fileName;
+                }
+            } catch (e) {
+                // Use default name
+            }
+            
+            // Store video data
+            chapterVideos[currentChapter] = {
+                type: 'drive',
+                url: driveLink,
+                name: fileName,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Save to localStorage
+            saveVideosToStorage(chapterVideos);
+            
+            // Update preview
+            updateVideoPreview();
+            
+            // Clear input
+            driveLinkInput.value = '';
+            
+            showNotification('Google Drive video loaded successfully!', 'success');
+        });
+
+        // Test with sample Drive link
+        testDriveBtn.addEventListener('click', () => {
+            driveLinkInput.value = SAMPLE_DRIVE_LINK;
+            showNotification('Sample link loaded. Click "Load Drive Video" to test.', 'info');
+        });
+
+        // Handle local file upload
+        localUploadBtn.addEventListener('click', () => {
+            localUploadInput.click();
+        });
+
+        localUploadInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                // Check if it's a video file
+                if (!file.type.startsWith('video/')) {
+                    showNotification('Please select a video file', 'error');
+                    return;
+                }
+                
+                const url = URL.createObjectURL(file);
+                
+                // Store video data
+                chapterVideos[currentChapter] = {
+                    type: 'local',
+                    url: url,
+                    name: file.name,
+                    mimeType: file.type,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // Save to localStorage
+                saveVideosToStorage(chapterVideos);
+                
+                // Update preview
+                updateVideoPreview();
+                
+                // Reset file input
+                localUploadInput.value = '';
+                
+                showNotification('Video uploaded successfully!', 'success');
+            }
+        });
+
+        // Clear current chapter video
+        clearChapterBtn.addEventListener('click', () => {
+            if (chapterVideos[currentChapter]) {
+                if (confirm('Remove video from this chapter?')) {
+                    // If it's a local video, revoke the Blob URL
+                    if (chapterVideos[currentChapter].type === 'local' && chapterVideos[currentChapter].url) {
+                        URL.revokeObjectURL(chapterVideos[currentChapter].url);
+                    }
+                    
+                    delete chapterVideos[currentChapter];
+                    saveVideosToStorage(chapterVideos);
+                    updateVideoPreview();
+                    showNotification('Video removed successfully!', 'success');
+                }
+            } else {
+                showNotification('No video to remove', 'info');
+            }
+        });
+
+        // Export all video data
+        exportBtn.addEventListener('click', () => {
+            const exportData = {
+                timestamp: new Date().toISOString(),
+                chapters: chapterData,
+                videos: chapterVideos
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `diamond-life-videos-${new Date().toISOString().slice(0,10)}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification('Video data exported successfully!', 'success');
+        });
+
+        // Clear all videos
+        clearAllBtn.addEventListener('click', () => {
+            if (Object.keys(chapterVideos).length === 0) {
+                showNotification('No videos to clear', 'info');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to delete ALL uploaded videos? This cannot be undone.')) {
+                // Revoke all local Blob URLs
+                for (const chapter in chapterVideos) {
+                    if (chapterVideos[chapter].type === 'local' && chapterVideos[chapter].url) {
+                        URL.revokeObjectURL(chapterVideos[chapter].url);
+                    }
+                }
+                
+                // Clear storage
+                chapterVideos = {};
+                localStorage.removeItem(STORAGE_KEY);
+                
+                // Update preview
+                updateVideoPreview();
+                
+                showNotification('All videos have been cleared.', 'success');
+            }
+        });
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">×</button>
+            `;
+            
+            // Add styles
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'success' ? '#4caf50' : type === 'error' ? '#f44336' : '#2196f3'};
+                color: white;
+                border-radius: 5px;
+                box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-width: 300px;
+                max-width: 500px;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            notification.querySelector('button').style.cssText = `
+                background: none;
+                border: none;
+                color: white;
+                font-size: 20px;
+                cursor: pointer;
+                margin-left: 15px;
+                padding: 0 5px;
+            `;
+            
+            // Add animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            loadChapter('prologue');
+            document.querySelector('.chapter-item[data-chapter="prologue"]').classList.add('active');
+            
+            // Show welcome message
+            setTimeout(() => {
+                showNotification('Welcome to Diamond Life Interactive Infographic! Upload videos from Google Drive.', 'info');
+            }, 1000);
+        });
+    </script>
+
+</body></html>
